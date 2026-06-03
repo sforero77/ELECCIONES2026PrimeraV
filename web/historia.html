@@ -67,7 +67,9 @@
     .backlink { margin-top: 42px; font-size: 13px; }
     .backlink a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
     .backlink a:hover { color: var(--ink); }
-    .fuente { font-family: var(--font-mono); font-size: 10px; color: var(--ink-faint); margin-top: 14px; letter-spacing: .02em; }
+    .fuente { font-family: var(--font-mono); font-size: 10px; color: var(--ink-faint); margin-top: 14px; letter-spacing: .02em; line-height: 1.6; }
+    .fuente a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 2px; }
+    .fuente a:hover { color: var(--ink); }
 
     /* ── Loading ─────────────────────────────────────────────── */
     #loading { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; gap: 14px; background: var(--bg); color: var(--ink-faint); font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; transition: opacity .6s; }
@@ -182,7 +184,7 @@
       <a class="ghost" href="/cartograma.html">El cartograma →</a>
     </div>
     <p class="backlink"><a href="/">← volver al inicio</a></p>
-    <p class="fuente">Fuente: preconteo Registraduría Nacional · 1ª vuelta presidencial 2026 · clasificación por bloques: editorial.</p>
+    <p class="fuente">Elaborado por <a href="https://geoai-latam.inspow.tech/" target="_blank" rel="noopener">GeoAI LATAM</a> · Fuente: preconteo Registraduría Nacional, 1ª vuelta 2026 (no oficial) · geometría DANE (MGN 2024) · clasificación por bloques: editorial.</p>
   </section>
 
   <div id="loading"><div class="sp"></div><span>Cargando la historia…</span></div>

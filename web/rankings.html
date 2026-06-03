@@ -23,6 +23,8 @@
     header h1 { font-family: var(--font-display); font-weight: 600; font-size: 40px; letter-spacing: -.01em; margin: 0; line-height: 1.02; }
     header a { font-size: 12.5px; color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; display: inline-block; margin-top: 12px; }
     header a:hover { color: var(--ink); }
+    .credito { font-size: 10.5px; color: var(--ink-faint); margin: 10px 0 0; line-height: 1.5; }
+    .credito a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 2px; margin: 0; display: inline; font-size: 10.5px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; padding: 8px 28px 40px; max-width: 1200px; margin: 0 auto; }
     .card { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 18px 20px;
       box-shadow: 0 16px 40px -22px rgba(0,0,0,.8);
@@ -49,6 +51,7 @@
     <p class="kicker">Preconteo · Registraduría</p>
     <h1>Rankings — 1ª vuelta 2026</h1>
     <a href="/">← volver al visor</a>
+    <p class="credito">Elaborado por <a href="https://geoai-latam.inspow.tech/" target="_blank" rel="noopener">GeoAI LATAM</a> · Datos: Registraduría · DANE (MGN 2024).</p>
   </header>
   <div class="grid" id="grid"></div>
   <script type="module" src="/src/rankings.ts"></script>

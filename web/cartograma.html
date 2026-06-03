@@ -30,6 +30,7 @@
     #panel p { font-size: 12px; color: var(--ink-dim); margin: 8px 0 0; line-height: 1.45; }
     #panel a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
     #panel a:hover { color: var(--ink); }
+    .credito { font-size: 10.5px; color: var(--ink-faint); margin-top: 11px; line-height: 1.5; }
     #leyenda {
       position: absolute; right: 16px; bottom: 16px; z-index: 10; width: 286px; max-width: calc(100vw - 32px);
       max-height: 56vh; overflow-y: auto; overflow-x: hidden; background: var(--panel); border: 1px solid var(--line);
@@ -95,6 +96,7 @@
     <h1>¿Dónde está el voto?</h1>
     <p>Cada municipio es una <b>burbuja</b>: su <b>tamaño</b> es proporcional a los votantes y su <b>color</b>, el <b>candidato ganador</b>. Bogotá, Medellín y Cali concentran el voto; el “mar de color” rural se desinfla.</p>
     <p><a href="/">← volver al visor</a></p>
+    <p class="credito">Elaborado por <a href="https://geoai-latam.inspow.tech/" target="_blank" rel="noopener">GeoAI LATAM</a> · Datos: Registraduría · DANE (MGN 2024).</p>
   </div>
   <arcgis-map id="map" center="-73.5,4.6" zoom="6"></arcgis-map>
   <div id="tools">

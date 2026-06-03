@@ -24,6 +24,7 @@
     .lead b { color: var(--ink); font-weight: 600; }
     header a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
     header a:hover { color: var(--ink); }
+    .credito { font-size: 10.5px; color: var(--ink-faint); margin: 12px 0 0; line-height: 1.5; }
     .escala { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 11px; color: var(--ink-dim); flex-wrap: wrap; }
     .escala .grad { width: 130px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, #2b2a25, #d4cfc4); border: 1px solid var(--line); }
     .escala .rng { font-family: var(--font-mono); color: var(--ink-faint); }
@@ -54,6 +55,7 @@
       <span>más apoyo</span>
       <span class="rng">&lt;5 % · 5–15 % · 15–30 % · 30–50 % · ≥50 %</span>
     </div>
+    <p class="credito">Elaborado por <a href="https://geoai-latam.inspow.tech/" target="_blank" rel="noopener">GeoAI LATAM</a> · Datos: Registraduría · DANE (MGN 2024).</p>
   </header>
   <div id="grid"></div>
   <script type="module" src="/src/smallmultiples.ts"></script>

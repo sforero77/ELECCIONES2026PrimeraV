@@ -108,6 +108,9 @@
     .vista-t::after { content: " →"; color: var(--ink-faint); }
     .vista-d { font-size: 11px; color: var(--ink-dim); }
     #fuente { font-family: var(--font-mono); font-size: 10px; color: var(--ink-faint); margin: 8px 0 0; letter-spacing: .01em; }
+    .credito { font-size: 10.5px; color: var(--ink-faint); margin: 7px 0 2px; line-height: 1.5; }
+    .credito a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 2px; }
+    .credito a:hover { color: var(--ink); }
 
     /* ---------- buscador ---------- */
     #buscar { width: 100%; margin: 14px 0 0; display: block; }
@@ -257,6 +260,7 @@
       </a>
     </div>
     <p id="fuente">cargando…</p>
+    <p class="credito">Elaborado por <a href="https://geoai-latam.inspow.tech/" target="_blank" rel="noopener">GeoAI LATAM</a><br>Datos: preconteo Registraduría Nacional · geometría DANE (MGN 2024).</p>
   </div>
 
   <arcgis-map id="map" center="-73.5,4.6" zoom="5"></arcgis-map>
