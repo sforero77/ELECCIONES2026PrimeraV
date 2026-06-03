@@ -36,8 +36,9 @@
     .graphic { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 1; pointer-events: none; }
     .graphic arcgis-map { height: 100%; width: 100%; }
     .scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13,12,11,.86) 0%, rgba(13,12,11,.5) 34%, rgba(13,12,11,0) 60%); }
-    #leyenda { position: absolute; right: 20px; bottom: 22px; width: 268px; max-width: calc(100vw - 40px); max-height: 50vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 4px; }
+    #leyenda { position: absolute; right: 20px; bottom: 22px; width: 268px; max-width: calc(100vw - 40px); max-height: 50vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 4px; pointer-events: auto; }
     #leyenda arcgis-legend { display: block; width: 100%; --calcite-color-foreground-1: transparent; }
+    #ley-toggle { display: none; }
 
     .steps { position: relative; z-index: 5; pointer-events: none; margin-top: -100vh; padding-bottom: 70vh; }
     .step { min-height: 100vh; display: flex; align-items: center; padding: 0 8vw; }
@@ -84,8 +85,17 @@
       .explorar { margin-top: 12px; }
       /* scrim transparente arriba (mapa nítido) → oscuro solo en la franja de la tarjeta */
       .scrim { background: linear-gradient(180deg, rgba(13,12,11,0) 0%, rgba(13,12,11,0) 42%, rgba(13,12,11,.5) 66%, rgba(13,12,11,.92) 100%); }
-      /* leyenda compacta arriba-derecha (no choca con la tarjeta inferior) */
+      /* leyenda como chip colapsable arriba-derecha (cerrado por defecto: el texto del
+         acto ya explica los colores; se abre si el lector la toca). */
       #leyenda { top: max(12px, env(safe-area-inset-top)); right: 12px; bottom: auto; width: auto; max-width: 56vw; max-height: 32vh; }
+      #ley-toggle {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%;
+        background: transparent; border: none; color: var(--ink); font-family: var(--font-body);
+        font-size: 12px; font-weight: 600; padding: 7px 9px; cursor: pointer;
+      }
+      #ley-toggle .chev { color: var(--ink-dim); transition: transform .3s; }
+      #leyenda.colapsada arcgis-legend { display: none; }
+      #leyenda.colapsada #ley-toggle .chev { transform: rotate(180deg); }
       .intro { padding: 0 7vw; }
     }
   </style>
@@ -104,7 +114,10 @@
     <div class="graphic">
       <arcgis-map id="map" center="-73.5,4.6" zoom="5"></arcgis-map>
       <div class="scrim"></div>
-      <div id="leyenda"><arcgis-legend reference-element="#map"></arcgis-legend></div>
+      <div id="leyenda">
+        <button id="ley-toggle">Leyenda <span class="chev">▾</span></button>
+        <arcgis-legend reference-element="#map"></arcgis-legend>
+      </div>
     </div>
 
     <div class="steps">

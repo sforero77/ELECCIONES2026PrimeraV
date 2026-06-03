@@ -152,6 +152,11 @@ async function init() {
     a.textContent = beat === "burbujas" ? "explorar el cartograma →" : "explorar este mapa →";
     card.appendChild(a);
   });
+
+  // Leyenda colapsable (chip) en móvil: ocupa poco; el texto del acto explica los colores.
+  const ley = document.getElementById("leyenda");
+  document.getElementById("ley-toggle")?.addEventListener("click", () => ley?.classList.toggle("colapsada"));
+  if (window.matchMedia("(max-width: 700px)").matches) ley?.classList.add("colapsada");
 }
 
 void init();
