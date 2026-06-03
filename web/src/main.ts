@@ -109,6 +109,7 @@ function construirSelector(layer: any, niveles: { sync: () => void }) {
       const b = document.createElement("button");
       b.textContent = m.titulo;
       b.className = "mapa-btn" + (i === 0 ? " activo" : "");
+      b.dataset.mapId = m.id;   // para deep-link ?mapa=<id> desde la historia
       b.addEventListener("click", () => {
         todos.forEach((x) => x.classList.remove("activo"));
         b.classList.add("activo");
@@ -122,6 +123,8 @@ function construirSelector(layer: any, niveles: { sync: () => void }) {
         layer.effect = m.efecto ?? "";   // glow sutil solo en mapas de intensidad/focos
         describir(m);
         niveles.sync();
+        const lbl = document.getElementById("sheet-label");
+        if (lbl) lbl.textContent = m.titulo;   // móvil: refleja el mapa activo en la gaveta
       });
       grupo.appendChild(b);
       todos.push(b);
@@ -129,6 +132,33 @@ function construirSelector(layer: any, niveles: { sync: () => void }) {
     cont.append(label, grupo);
   });
   describir(MAPAS[0]);
+  return todos;
+}
+
+// Deep-link: ?mapa=<id> activa ese mapa al cargar (los enlaces "explorar este mapa →"
+// de la historia). Si no hay match, deja el primero (bivariado).
+function activarDesdeURL(botones: HTMLButtonElement[]) {
+  const id = new URLSearchParams(location.search).get("mapa");
+  if (!id) return;
+  const b = botones.find((x) => x.dataset.mapId === id);
+  if (b) b.click();
+}
+
+// Móvil: panel como gaveta inferior (peek + tap para abrir) y leyenda como chip
+// colapsable. Sin tocar el escritorio (los toggles van display:none por CSS).
+function configurarMovil() {
+  const esMovil = () => window.matchMedia("(max-width: 700px)").matches;
+  const panel = document.getElementById("panel");
+  const handle = document.getElementById("sheet-handle");
+  handle?.addEventListener("click", () => panel?.classList.toggle("abierto"));
+  // cerrar la gaveta al elegir un mapa (para ver el resultado en el mapa)
+  document.getElementById("mapas")?.addEventListener("click", (e) => {
+    if (esMovil() && (e.target as HTMLElement).closest(".mapa-btn")) panel?.classList.remove("abierto");
+  });
+  const ley = document.getElementById("leyenda");
+  const leyToggle = document.getElementById("ley-toggle");
+  leyToggle?.addEventListener("click", () => ley?.classList.toggle("colapsada"));
+  if (esMovil()) ley?.classList.add("colapsada");   // leyenda colapsada por defecto en móvil
 }
 
 function construirNiveles(layer: any) {
@@ -197,8 +227,10 @@ async function montarCapa(view: any) {
     configurarBuscador(layer);
 
     const niveles = construirNiveles(layer);
-    construirSelector(layer, niveles);
+    const botones = construirSelector(layer, niveles);
     niveles.sync();
+    configurarMovil();
+    activarDesdeURL(botones);
 
     const badge = document.getElementById("fuente");
     if (badge) badge.textContent = `capa: ${fuente} · basemap: Esri gris oscuro`;

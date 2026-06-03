@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cartograma · municipios escalados por votantes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,10 +46,51 @@
     #loading .sp { width: 26px; height: 26px; border: 2px solid rgba(243,239,231,.14); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ---------- móvil: gaveta inferior + leyenda chip ---------- */
+    #sheet-handle, #ley-toggle { display: none; }
+    @media (max-width: 700px) {
+      #panel {
+        top: auto; bottom: 0; left: 0; right: 0; width: auto; max-width: 100%;
+        max-height: 80vh; max-height: 80dvh; border-radius: 18px 18px 0 0;
+        padding: 0 18px max(18px, env(safe-area-inset-bottom)); overflow: hidden;
+        animation: none;   /* `rise` (fill:both) pisaba el colapso de la gaveta */
+        transform: translateY(calc(100% - 58px - env(safe-area-inset-bottom))); transition: transform .34s cubic-bezier(.2,.7,.2,1);
+      }
+      #panel.abierto { transform: translateY(0); overflow-y: auto; }
+      #sheet-handle {
+        display: flex; flex-direction: column; gap: 9px; align-items: stretch;
+        position: sticky; top: 0; z-index: 2; background: var(--panel);
+        width: 100%; border: none; padding: 11px 0 12px; cursor: pointer; font-family: var(--font-body);
+      }
+      #sheet-handle .grab { width: 38px; height: 4px; border-radius: 3px; background: rgba(243,239,231,.28); align-self: center; }
+      #sheet-handle .sheet-row { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+      #sheet-handle .chev { color: var(--ink-dim); transition: transform .3s; }
+      #panel.abierto #sheet-handle .chev { transform: rotate(180deg); }
+
+      #tools { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); gap: 6px; }
+      #leyenda {
+        right: max(12px, env(safe-area-inset-right)); bottom: calc(70px + env(safe-area-inset-bottom));
+        left: auto; top: auto; width: auto; max-width: 70vw;
+        max-height: 44vh; border-radius: 12px; padding: 2px;
+      }
+      #ley-toggle {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%;
+        background: transparent; border: none; color: var(--ink); font-family: var(--font-body);
+        font-size: 12px; font-weight: 600; padding: 8px 10px; cursor: pointer;
+      }
+      #ley-toggle .chev { color: var(--ink-dim); transition: transform .3s; }
+      #leyenda.colapsada arcgis-legend { display: none; }
+      #leyenda.colapsada #ley-toggle .chev { transform: rotate(180deg); }
+    }
   </style>
 </head>
 <body class="calcite-mode-dark">
   <div id="panel">
+    <button id="sheet-handle" aria-label="Mostrar u ocultar el panel">
+      <span class="grab"></span>
+      <span class="sheet-row"><span>Sobre el cartograma</span><span class="chev">▾</span></span>
+    </button>
     <p class="kicker">El peso real del voto</p>
     <h1>¿Dónde está el voto?</h1>
     <p>Cada municipio es una <b>burbuja</b>: su <b>tamaño</b> es proporcional a los votantes y su <b>color</b>, el <b>candidato ganador</b>. Bogotá, Medellín y Cali concentran el voto; el “mar de color” rural se desinfla.</p>
@@ -61,7 +102,10 @@
     <arcgis-zoom reference-element="#map"></arcgis-zoom>
     <arcgis-home reference-element="#map"></arcgis-home>
   </div>
-  <div id="leyenda"><arcgis-legend reference-element="#map"></arcgis-legend></div>
+  <div id="leyenda">
+    <button id="ley-toggle">Leyenda <span class="chev">▾</span></button>
+    <arcgis-legend reference-element="#map"></arcgis-legend>
+  </div>
   <div id="loading"><div class="sp"></div><span>Cargando cartograma…</span></div>
   <script type="module" src="/src/cartograma.ts"></script>
 </body>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colombia votó. El mapa miente. · Elecciones 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0c0b; --panel: #15140f; --ink: #f3efe7; --ink-dim: #a7a195; --ink-faint: #6c675d;
+      --line: rgba(243,239,231,.12);
+      --shadow: 0 16px 44px -20px rgba(0,0,0,.85);
+      --font-display: "Fraunces", Georgia, serif; --font-body: "Schibsted Grotesk", system-ui, sans-serif; --font-mono: "IBM Plex Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    /* ── Intro ───────────────────────────────────────────────── */
+    .intro { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8vw; max-width: 1180px; margin: 0 auto; }
+    .kicker { font-family: var(--font-body); font-size: 12px; letter-spacing: .04em; color: var(--ink-faint); margin: 0 0 20px; display: flex; align-items: center; gap: 10px; }
+    .kicker::before { content: ""; width: 26px; height: 1px; background: var(--ink-faint); }
+    .intro h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(42px, 8.4vw, 104px); line-height: .96; letter-spacing: -.02em; margin: 0; }
+    .intro h1 em { font-style: italic; font-weight: 500; }
+    .standfirst { font-size: clamp(15px, 2.1vw, 21px); color: var(--ink-dim); max-width: 640px; line-height: 1.5; margin: 26px 0 0; }
+    .standfirst b { color: var(--ink); font-weight: 600; }
+    .scrollcue { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-faint); margin-top: 52px; display: inline-flex; align-items: center; gap: 9px; }
+    .scrollcue::after { content: "↓"; font-size: 14px; animation: bob 1.8s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    /* ── Scrolly: mapa sticky + actos encima ─────────────────── */
+    .scrolly { position: relative; }
+    .graphic { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 1; pointer-events: none; }
+    .graphic arcgis-map { height: 100%; width: 100%; }
+    .scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13,12,11,.86) 0%, rgba(13,12,11,.5) 34%, rgba(13,12,11,0) 60%); }
+    #leyenda { position: absolute; right: 20px; bottom: 22px; width: 268px; max-width: calc(100vw - 40px); max-height: 50vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 4px; }
+    #leyenda arcgis-legend { display: block; width: 100%; --calcite-color-foreground-1: transparent; }
+
+    .steps { position: relative; z-index: 5; pointer-events: none; margin-top: -100vh; padding-bottom: 70vh; }
+    .step { min-height: 100vh; display: flex; align-items: center; padding: 0 8vw; }
+    .card { pointer-events: auto; width: 430px; max-width: calc(100vw - 14vw); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px 30px; box-shadow: var(--shadow); }
+    .acto { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px; }
+    .card h2 { font-family: var(--font-display); font-weight: 600; font-size: 31px; line-height: 1.04; letter-spacing: -.01em; margin: 0 0 13px; }
+    .card p { font-size: 15px; line-height: 1.62; color: var(--ink-dim); margin: 0; }
+    .card p b { color: var(--ink); font-weight: 600; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: baseline; margin: 0 1px; }
+    .explorar { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 500; color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
+    .explorar:hover { color: var(--ink); }
+
+    /* ── Outro ───────────────────────────────────────────────── */
+    /* min-height 100vh: en el scroll máximo el outro llena la pantalla y el mapa sticky
+       (z-index:1) queda totalmente arriba, sin asomar. z-index:2 por si acaso. */
+    .outro { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 64px 8vw; max-width: 1080px; margin: 0 auto; }
+    .outro .kicker { margin-bottom: 16px; }
+    .outro h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 5.4vw, 66px); line-height: 1.0; letter-spacing: -.018em; margin: 0; }
+    .outro p { font-size: 17px; color: var(--ink-dim); margin: 20px 0 30px; max-width: 560px; line-height: 1.5; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cta a { font-family: var(--font-body); font-size: 14px; font-weight: 600; padding: 12px 22px; border-radius: 9px; text-decoration: none; transition: all .15s; }
+    .cta a.primary { background: var(--ink); color: var(--bg); }
+    .cta a.primary:hover { transform: translateY(-2px); }
+    .cta a.ghost { border: 1px solid var(--line); color: var(--ink); }
+    .cta a.ghost:hover { background: rgba(243,239,231,.07); }
+    .backlink { margin-top: 42px; font-size: 13px; }
+    .backlink a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
+    .backlink a:hover { color: var(--ink); }
+    .fuente { font-family: var(--font-mono); font-size: 10px; color: var(--ink-faint); margin-top: 14px; letter-spacing: .02em; }
+
+    /* ── Loading ─────────────────────────────────────────────── */
+    #loading { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; gap: 14px; background: var(--bg); color: var(--ink-faint); font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; transition: opacity .6s; }
+    #loading.oculto { opacity: 0; pointer-events: none; }
+    #loading .sp { width: 24px; height: 24px; border: 2px solid rgba(243,239,231,.14); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 640px) {
+      .card { width: 100%; max-width: 100%; }
+      .scrim { background: linear-gradient(180deg, rgba(13,12,11,0) 0%, rgba(13,12,11,.7) 60%); }
+    }
+  </style>
+</head>
+<body class="calcite-mode-dark">
+  <!-- Intro -->
+  <section class="intro">
+    <p class="kicker">Preconteo · Registraduría · primera vuelta 2026</p>
+    <h1>Colombia votó.<br><em>El mapa miente.</em></h1>
+    <p class="standfirst">Seis actos sobre la primera vuelta presidencial — y sobre el candidato <b>más votado</b>, que no apareció en ninguna papeleta.</p>
+    <span class="scrollcue">Desplázate para empezar</span>
+  </section>
+
+  <!-- Scrollytelling -->
+  <div class="scrolly">
+    <div class="graphic">
+      <arcgis-map id="map" center="-73.5,4.6" zoom="5"></arcgis-map>
+      <div class="scrim"></div>
+      <div id="leyenda"><arcgis-legend reference-element="#map"></arcgis-legend></div>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-beat="bivariado">
+        <div class="card">
+          <p class="acto">Acto 1 · de 6</p>
+          <h2>Dos colores, un país</h2>
+          <p>En el preconteo, <b>solo dos</b> de los trece candidatos ganan territorio: <b>Cepeda</b> (<span class="swatch" style="background:#7E4FC0"></span> morado) y <b>De la Espriella</b> (<span class="swatch" style="background:#D55E00"></span> naranja). Once nombres más no tiñen un solo municipio. Parece una elección de dos.</p>
+        </div>
+      </div>
+
+      <div class="step" data-beat="burbujas">
+        <div class="card">
+          <p class="acto">Acto 2 · de 6</p>
+          <h2>Pero el mapa engaña</h2>
+          <p>El color cubre selvas y páramos donde casi no vive nadie. Si cada municipio se encoge a sus <b>votantes reales</b>, el país se desinfla: <b>Bogotá, Medellín y Cali</b> concentran el voto. El resto del territorio casi no pesa.</p>
+        </div>
+      </div>
+
+      <div class="step" data-beat="abstencion">
+        <div class="card">
+          <p class="acto">Acto 3 · de 6</p>
+          <h2>El más votado no fue ninguno</h2>
+          <p>Fue la <b>abstención</b>. En <b>824 de los 1.121 municipios</b> —el 73,5%— se quedó más gente en casa que la que votó por el ganador. Tratada como un candidato, arrasa en <span class="swatch" style="background:#b30000"></span> rojo: el verdadero primer lugar.</p>
+        </div>
+      </div>
+
+      <div class="step" data-beat="gi">
+        <div class="card">
+          <p class="acto">Acto 4 · de 6</p>
+          <h2>Y tiene geografía</h2>
+          <p>No es azar disperso: forma manchas. Focos <b>calientes</b> de abstención en la periferia —Pacífico y Amazonía—; <b>fríos</b> en el altiplano cundiboyacense. No lo explica el tamaño del municipio ni la fragmentación del voto (R²=0,02): el patrón es <b>regional</b>, estructural.</p>
+        </div>
+      </div>
+
+      <div class="step" data-beat="lean">
+        <div class="card">
+          <p class="acto">Acto 5 · de 6</p>
+          <h2>El país que sí votó, partido en dos</h2>
+          <p>Una línea invisible cruza el mapa. En <span class="swatch" style="background:#b2182b"></span> rojo, el <b>sur y el Pacífico</b> se inclinan a la izquierda; en <span class="swatch" style="background:#2166ac"></span> azul, el <b>interior andino y los Llanos</b>, a la derecha.</p>
+        </div>
+      </div>
+
+      <div class="step" data-beat="polarizacion">
+        <div class="card">
+          <p class="acto">Acto 6 · de 6</p>
+          <h2>Donde se parte, se decide por nada</h2>
+          <p>Los municipios más <b>polarizados</b> son también los más <b>reñidos</b> (correlación 0,89). Donde el electorado se divide en bloques parejos, todo se gana por un puñado de votos. La primera vuelta no cerró la elección: la abrió.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outro -->
+  <section class="outro">
+    <p class="kicker">Fin de la historia</p>
+    <h2>Esto fue solo el comienzo.</h2>
+    <p>Trece mapas, 1.121 municipios y una segunda vuelta por delante. El detalle está en el visor.</p>
+    <div class="cta">
+      <a class="primary" href="/">Explora el visor completo →</a>
+      <a class="ghost" href="/rankings.html">Ver los rankings →</a>
+      <a class="ghost" href="/cartograma.html">El cartograma →</a>
+    </div>
+    <p class="backlink"><a href="/">← volver al inicio</a></p>
+    <p class="fuente">Fuente: preconteo Registraduría Nacional · 1ª vuelta presidencial 2026 · clasificación por bloques: editorial.</p>
+  </section>
+
+  <div id="loading"><div class="sp"></div><span>Cargando la historia…</span></div>
+  <script type="module" src="/src/historia.ts"></script>
+</body>
+</html>

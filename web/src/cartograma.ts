@@ -108,6 +108,17 @@ async function montar(view: any) {
   document.getElementById("loading")?.classList.add("oculto");
 }
 
+// Móvil: panel como gaveta inferior y leyenda como chip colapsable (toggles ocultos
+// en escritorio por CSS). Mismo patrón que el visor.
+function configurarMovil() {
+  const panel = document.getElementById("panel");
+  document.getElementById("sheet-handle")?.addEventListener("click", () => panel?.classList.toggle("abierto"));
+  const ley = document.getElementById("leyenda");
+  document.getElementById("ley-toggle")?.addEventListener("click", () => ley?.classList.toggle("colapsada"));
+  if (window.matchMedia("(max-width: 700px)").matches) ley?.classList.add("colapsada");
+}
+configurarMovil();
+
 // Buscador keyless sobre la propia capa (sin geocoder mundial de Esri): paridad de
 // capacidades con el visor principal — "ir a tal municipio" desde el cartograma.
 async function configurarBuscador(layer: any) {

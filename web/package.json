@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm run setup:assets",
     "build": "tsc && vite build",
+    "postbuild": "node scripts/trim-dist.mjs",
     "preview": "vite preview",
     "setup:assets": "node scripts/copy-assets.mjs",
     "setup:data": "node scripts/copy-data.mjs",

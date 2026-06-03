@@ -24,6 +24,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
+        historia: resolve(__dirname, "historia.html"),
         smallmultiples: resolve(__dirname, "smallmultiples.html"),
         cartograma: resolve(__dirname, "cartograma.html"),
         rankings: resolve(__dirname, "rankings.html"),
