@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Small multiples por candidato · % sobre válidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0c0b; --panel: #15140f; --ink: #f3efe7; --ink-dim: #a7a195; --ink-faint: #6c675d;
+      --line: rgba(243,239,231,.12); --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Schibsted Grotesk", system-ui, sans-serif; --font-mono: "IBM Plex Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    ::selection { background: var(--ink); color: var(--bg); }
+    header { padding: 32px 28px 16px; }
+    .kicker { font-family: var(--font-body); font-size: 11px; letter-spacing: .04em; color: var(--ink-faint); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    .kicker::before { content: ""; width: 16px; height: 1px; background: var(--ink-faint); }
+    header h1 { font-family: var(--font-display); font-weight: 600; font-size: 36px; letter-spacing: -.01em; margin: 0; line-height: 1.02; }
+    .lead { font-size: 12.5px; color: var(--ink-dim); margin: 11px 0 0; max-width: 760px; line-height: 1.5; }
+    .lead b { color: var(--ink); font-weight: 600; }
+    header a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
+    header a:hover { color: var(--ink); }
+    .escala { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 11px; color: var(--ink-dim); flex-wrap: wrap; }
+    .escala .grad { width: 130px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, #2b2a25, #d4cfc4); border: 1px solid var(--line); }
+    .escala .rng { font-family: var(--font-mono); color: var(--ink-faint); }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; padding: 14px 28px 40px; }
+    .cell { background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; overflow: hidden; transition: transform .18s, border-color .18s; box-shadow: 0 12px 30px -20px rgba(0,0,0,.8); }
+    .cell:hover { transform: translateY(-3px); border-color: rgba(243,239,231,.20); }
+    .cap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 13px 1px; }
+    .cap-nom { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: -.005em; }
+    .cap-pct { font-family: var(--font-mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .cap-sub { font-size: 10px; color: var(--ink-faint); padding: 0 13px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini { height: 200px; width: 100%; background: var(--bg); }
+    /* La atribución del MapView se filtra como "Powered by Esri" sobre cada card al
+       cargar; la ocultamos por panel (la fuente del basemap ya se acredita globalmente). */
+    .mini .esri-attribution { display: none !important; }
+  </style>
+</head>
+<body class="calcite-mode-dark">
+  <header>
+    <p class="kicker">Apoyo por candidato</p>
+    <h1>¿Dónde es fuerte cada candidatura?</h1>
+    <p class="lead">Cada mapa muestra el <b>% de votos válidos</b> que sacó <b>ese</b> candidato en cada municipio, en su color.
+      <b>Mismo rango en todos</b> (más intenso = más apoyo), para poder compararlos. Ordenados por votación nacional; el
+      <b>%</b> junto al nombre es su total en el país. <a href="/">← volver al visor</a></p>
+    <div class="escala">
+      <span>menos apoyo</span>
+      <span class="grad"></span>
+      <span>más apoyo</span>
+      <span class="rng">&lt;5 % · 5–15 % · 15–30 % · 30–50 % · ≥50 %</span>
+    </div>
+  </header>
+  <div id="grid"></div>
+  <script type="module" src="/src/smallmultiples.ts"></script>
+</body>
+</html>

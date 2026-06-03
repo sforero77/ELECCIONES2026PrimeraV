@@ -1,0 +1,40 @@
+# ── Dependencias ───────────────────────────────────────────────
+node_modules/
+
+# ── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# ── Build / caché del web ──────────────────────────────────────
+dist/
+.vite/
+*.tsbuildinfo
+
+# ── Datos del pipeline (generados / descargados, regenerables) ──
+# /salida/ es el workspace de las fases Python (incluye el shapefile MGN ~92 MB y los
+# raw descargados). Los artefactos que el web SÍ necesita ya están versionados en
+# web/public/data/. Para regenerar /salida/ se corren las fases (ver README).
+/salida/
+
+# ── Capturas y validación visual (generadas por puppeteer / matplotlib) ──
+captures/
+val_*.png
+diag_*.png
+
+# ── Entorno / secretos ─────────────────────────────────────────
+.env
+.env.*
+*.local
+
+# ── OS / editor ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/

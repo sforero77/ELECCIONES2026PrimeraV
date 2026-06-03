@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elecciones 2026 · Análisis de la 1ª vuelta presidencial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Negro cálido + tinta papel (editorial, no el azul-negro de Vercel/Linear). */
+      --bg: #0d0c0b;
+      --panel: #15140f;
+      --panel-2: #1c1a15;
+      --ink: #f3efe7;            /* blanco papel cálido */
+      --ink-dim: #a7a195;
+      --ink-faint: #6c675d;
+      /* SIN acento de marca: el énfasis se da por blanco-papel / peso / tamaño. El color
+         vive solo en los mapas. `--accent` se mantiene = papel para no romper referencias. */
+      --accent: #f3efe7;
+      --accent-soft: rgba(243, 239, 231, 0.10);
+      --line: rgba(243, 239, 231, 0.12);
+      --line-soft: rgba(243, 239, 231, 0.06);
+      --shadow: 0 16px 44px -20px rgba(0, 0, 0, 0.85);
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-body: "Schibsted Grotesk", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; width: 100%; background: var(--bg); font-family: var(--font-body); color: var(--ink); }
+    arcgis-map { height: 100%; width: 100%; }
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    /* ---------- panel de control ---------- */
+    #panel {
+      position: absolute; top: 16px; left: 16px; z-index: 10; width: 332px;
+      max-height: calc(100vh - 32px); overflow-y: auto; overflow-x: hidden;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px 20px 16px; box-shadow: var(--shadow);
+      animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .kicker {
+      font-family: var(--font-body); font-size: 11px; letter-spacing: .04em;
+      color: var(--ink-faint); margin: 0 0 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .kicker::before { content: ""; width: 16px; height: 1px; background: var(--ink-faint); }
+    #panel h1 {
+      font-family: var(--font-display); font-weight: 600; font-size: 35px; line-height: 1.0;
+      letter-spacing: -.005em; margin: 0; color: var(--ink);
+    }
+    .subhead { font-size: 12.5px; color: var(--ink-dim); margin: 8px 0 0; }
+
+    .seclabel {
+      font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: .01em;
+      color: var(--ink-faint); margin: 16px 0 8px; display: flex; align-items: center; gap: 10px;
+    }
+    .seclabel::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+
+    /* selector de mapas agrupado por pregunta */
+    #mapas { display: flex; flex-direction: column; gap: 11px; }
+    .mapa-grupo { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-label { font-family: var(--font-body); font-size: 11.5px; font-weight: 500; color: var(--ink-dim); margin: 0 0 6px; }
+    #niveles { display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px;
+      background: var(--panel-2); border: 1px solid var(--line-soft); }
+    .mapa-btn {
+      font-family: var(--font-body); font-size: 12.5px; font-weight: 500; padding: 7px 12px;
+      border: 1px solid var(--line); border-radius: 7px; background: var(--panel-2);
+      color: #cbc6bb; cursor: pointer; transition: all .15s ease;
+    }
+    .mapa-btn:hover { background: rgba(243,239,231,.08); color: var(--ink); border-color: rgba(243,239,231,.20); transform: translateY(-1px); }
+    .mapa-btn.activo {
+      background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700;
+      box-shadow: 0 2px 10px -4px rgba(0,0,0,.6);
+    }
+    .mapa-btn:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+    #niveles .mapa-btn { font-size: 11.5px; padding: 5px 14px; border: none; background: transparent; border-radius: 7px; color: var(--ink-dim); font-weight: 500; }
+    #niveles .mapa-btn.activo { background: var(--ink); color: var(--bg); box-shadow: none; }
+
+    /* descripción del mapa activo */
+    #subtitulo {
+      font-size: 12px; line-height: 1.45; color: var(--ink-dim); margin: 12px 0 0;
+      padding: 11px 13px; border-radius: 9px; background: var(--panel-2);
+      border: 1px solid var(--line-soft); border-left: 2px solid var(--ink);
+    }
+
+    /* stat hero del hallazgo estrella — el headline, arriba del fold y grande */
+    .hero { margin: 14px 0 6px; }
+    .hero .num { font-family: var(--font-display); font-weight: 600; font-size: 58px; line-height: .9;
+      color: var(--ink); letter-spacing: -.015em; }
+    .hero .lbl { font-size: 12px; color: var(--ink-dim); line-height: 1.45; margin-top: 6px; }
+    .hero .lbl b { color: var(--ink); font-weight: 600; }
+
+    /* otros modos de visualizar (tarjetas prominentes) */
+    .vistas { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 4px; }
+    .vista {
+      display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid var(--line); background: var(--panel-2); text-decoration: none; transition: all .15s;
+    }
+    .vista:hover { background: rgba(243,239,231,.07); border-color: rgba(243,239,231,.22); transform: translateX(2px); }
+    .vista-t { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .vista-t::after { content: " →"; color: var(--ink-faint); }
+    .vista-d { font-size: 11px; color: var(--ink-dim); }
+    #fuente { font-family: var(--font-mono); font-size: 10px; color: var(--ink-faint); margin: 8px 0 0; letter-spacing: .01em; }
+
+    /* ---------- buscador ---------- */
+    #buscar { width: 100%; margin: 14px 0 0; display: block; }
+
+    /* ---------- widgets ---------- */
+    #tools {
+      position: absolute; top: 16px; right: 16px; z-index: 10;
+      display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+      animation: rise .7s cubic-bezier(.2,.7,.2,1) .08s both;
+    }
+    #tools > * { display: block; }
+
+    /* ---------- leyenda ---------- */
+    #leyenda {
+      position: absolute; right: 16px; bottom: 16px; z-index: 10;
+      width: 286px; max-width: calc(100vw - 32px); max-height: 56vh;
+      overflow-y: auto; overflow-x: hidden;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: var(--shadow); padding: 4px 4px 2px;
+      animation: rise .6s cubic-bezier(.2,.7,.2,1) .16s both;
+    }
+    #leyenda arcgis-legend { display: block; width: 100%; --calcite-color-foreground-1: transparent; }
+
+    #escala { position: absolute; left: 18px; bottom: 14px; z-index: 9; opacity: .8; }
+
+    /* ---------- panel de lectura del mapa activo (sup. derecha, a la izq de los widgets) ---------- */
+    #info {
+      position: absolute; top: 16px; right: 60px; z-index: 9; width: 312px; max-width: calc(100vw - 392px);
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px;
+      box-shadow: var(--shadow);
+      animation: rise .6s cubic-bezier(.2,.7,.2,1) .12s both;
+    }
+    .info-cat { font-family: var(--font-body); font-size: 11px; font-weight: 500; color: var(--ink-dim); margin-bottom: 4px; }
+    .info-tit { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin: 0 0 11px; letter-spacing: -.005em; line-height: 1.08; }
+    .info-k { font-family: var(--font-body); font-size: 10.5px; font-weight: 500; letter-spacing: .01em; color: var(--ink-faint); display: block; margin-bottom: 4px; }
+    .info-leer { font-size: 12px; color: var(--ink-dim); line-height: 1.5; margin: 0 0 12px; }
+    .info-ins { border-top: 1px solid var(--line); padding-top: 11px; }
+    .info-ins .info-k { color: var(--ink-dim); }
+    .info-insight { font-size: 13.5px; color: var(--ink); line-height: 1.5; margin: 0; font-weight: 500; }
+
+    /* ---------- loading ---------- */
+    #loading {
+      position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 16px;
+      align-items: center; justify-content: center; background: var(--bg);
+      color: var(--ink-dim); font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em;
+      text-transform: uppercase; transition: opacity .5s ease;
+    }
+    #loading.oculto { opacity: 0; pointer-events: none; }
+    #loading .sp { width: 26px; height: 26px; border: 2px solid rgba(243,239,231,.14); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* scrollbars finas */
+    #panel::-webkit-scrollbar, #leyenda::-webkit-scrollbar { width: 7px; }
+    #panel::-webkit-scrollbar-thumb, #leyenda::-webkit-scrollbar-thumb { background: rgba(243,239,231,.14); border-radius: 4px; }
+    #panel::-webkit-scrollbar-track, #leyenda::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="calcite-mode-dark">
+  <div id="panel">
+    <p class="kicker">Preconteo · Registraduría</p>
+    <h1>Elecciones 2026</h1>
+    <p class="subhead">Primera vuelta presidencial — Colombia</p>
+
+    <div class="hero">
+      <div class="num">73,5%</div>
+      <div class="lbl">La <b>abstención</b> superó al candidato ganador en <b>824 de 1.121</b> municipios — el “tercer competidor”.</div>
+    </div>
+
+    <arcgis-search id="buscar" reference-element="#map"></arcgis-search>
+
+    <p class="seclabel">Empieza por una pregunta</p>
+    <div id="mapas"></div>
+
+    <p class="seclabel">Nivel territorial</p>
+    <div id="niveles"></div>
+
+    <p class="seclabel">Otros modos de ver</p>
+    <div class="vistas">
+      <a class="vista" href="/cartograma.html">
+        <span class="vista-t">Burbujas · dónde está el voto</span>
+        <span class="vista-d">Cada municipio, tamaño = votantes</span>
+      </a>
+      <a class="vista" href="/smallmultiples.html">
+        <span class="vista-t">Apoyo por candidato</span>
+        <span class="vista-d">El mapa de cada candidatura</span>
+      </a>
+      <a class="vista" href="/rankings.html">
+        <span class="vista-t">Rankings y fichas</span>
+        <span class="vista-d">Tops: abstención, polarización…</span>
+      </a>
+    </div>
+    <p id="fuente">cargando…</p>
+  </div>
+
+  <arcgis-map id="map" center="-73.5,4.6" zoom="5"></arcgis-map>
+  <div id="tools">
+    <arcgis-zoom reference-element="#map"></arcgis-zoom>
+    <arcgis-home reference-element="#map"></arcgis-home>
+    <arcgis-fullscreen reference-element="#map"></arcgis-fullscreen>
+    <arcgis-expand reference-element="#map" expand-tooltip="Capas y visibilidad">
+      <arcgis-layer-list reference-element="#map"></arcgis-layer-list>
+    </arcgis-expand>
+  </div>
+  <div id="escala"><arcgis-scale-bar reference-element="#map" unit="metric"></arcgis-scale-bar></div>
+  <div id="info">
+    <div class="info-cat"></div>
+    <h2 class="info-tit"></h2>
+    <div><span class="info-k">Cómo se lee</span><p class="info-leer"></p></div>
+    <div class="info-ins"><span class="info-k">Qué muestra</span><p class="info-insight"></p></div>
+  </div>
+  <div id="leyenda"><arcgis-legend reference-element="#map"></arcgis-legend></div>
+  <div id="loading"><div class="sp"></div><span>Cargando análisis…</span></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

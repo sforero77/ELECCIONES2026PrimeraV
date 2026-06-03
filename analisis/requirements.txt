@@ -1,0 +1,12 @@
+# Pipeline + análisis (env conda geocopilot, Python 3.11)
+requests
+pandas
+geopandas
+pyarrow
+shapely
+pyproj
+topojson        # simplificación topológica de la geometría web (sin slivers/huecos)
+# estadística espacial (Fase 3/4)
+esda
+libpysal
+spreg

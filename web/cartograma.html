@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartograma · municipios escalados por votantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0c0b; --panel: #15140f; --ink: #f3efe7; --ink-dim: #a7a195; --ink-faint: #6c675d;
+      --line: rgba(243,239,231,.12);
+      --shadow: 0 16px 44px -20px rgba(0,0,0,.85);
+      --font-display: "Fraunces", Georgia, serif; --font-body: "Schibsted Grotesk", system-ui, sans-serif; --font-mono: "IBM Plex Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    arcgis-map { height: 100%; width: 100%; }
+    ::selection { background: var(--ink); color: var(--bg); }
+    #panel {
+      position: absolute; top: 16px; left: 16px; z-index: 10; width: 300px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+      box-shadow: var(--shadow);
+      animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .kicker { font-family: var(--font-body); font-size: 11px; letter-spacing: .04em; color: var(--ink-faint); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    .kicker::before { content: ""; width: 16px; height: 1px; background: var(--ink-faint); }
+    #panel h1 { font-family: var(--font-display); font-weight: 600; font-size: 27px; line-height: 1.04; letter-spacing: -.005em; margin: 0; }
+    #panel p { font-size: 12px; color: var(--ink-dim); margin: 8px 0 0; line-height: 1.45; }
+    #panel a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
+    #panel a:hover { color: var(--ink); }
+    #leyenda {
+      position: absolute; right: 16px; bottom: 16px; z-index: 10; width: 286px; max-width: calc(100vw - 32px);
+      max-height: 56vh; overflow-y: auto; overflow-x: hidden; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: var(--shadow); padding: 4px;
+      animation: rise .6s cubic-bezier(.2,.7,.2,1) .12s both;
+    }
+    #leyenda arcgis-legend { display: block; width: 100%; --calcite-color-foreground-1: transparent; }
+    #tools { position: absolute; top: 16px; right: 16px; z-index: 10; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+    #loading {
+      position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center;
+      background: var(--bg); color: var(--ink-dim); font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; transition: opacity .5s;
+    }
+    #loading.oculto { opacity: 0; pointer-events: none; }
+    #loading .sp { width: 26px; height: 26px; border: 2px solid rgba(243,239,231,.14); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="calcite-mode-dark">
+  <div id="panel">
+    <p class="kicker">El peso real del voto</p>
+    <h1>¿Dónde está el voto?</h1>
+    <p>Cada municipio es una <b>burbuja</b>: su <b>tamaño</b> es proporcional a los votantes y su <b>color</b>, el <b>candidato ganador</b>. Bogotá, Medellín y Cali concentran el voto; el “mar de color” rural se desinfla.</p>
+    <p><a href="/">← volver al visor</a></p>
+  </div>
+  <arcgis-map id="map" center="-73.5,4.6" zoom="6"></arcgis-map>
+  <div id="tools">
+    <arcgis-search id="buscar" reference-element="#map"></arcgis-search>
+    <arcgis-zoom reference-element="#map"></arcgis-zoom>
+    <arcgis-home reference-element="#map"></arcgis-home>
+  </div>
+  <div id="leyenda"><arcgis-legend reference-element="#map"></arcgis-legend></div>
+  <div id="loading"><div class="sp"></div><span>Cargando cartograma…</span></div>
+  <script type="module" src="/src/cartograma.ts"></script>
+</body>
+</html>

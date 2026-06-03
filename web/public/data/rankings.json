@@ -1,0 +1,535 @@
+{
+  "mayor_abstencion": [
+    {
+      "nombre": "CACAHUAL",
+      "dpto_nombre": "Guainía",
+      "pct_abstencion": 84.52,
+      "censo": 265,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "SAN FELIPE",
+      "dpto_nombre": "Guainía",
+      "pct_abstencion": 83.35,
+      "censo": 925,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "MIRITI PARANA",
+      "dpto_nombre": "Amazonas",
+      "pct_abstencion": 82.85,
+      "censo": 560,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "PUERTO SANTANDER",
+      "dpto_nombre": "Norte de Santander",
+      "pct_abstencion": 82.69,
+      "censo": 21306,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "URIBIA",
+      "dpto_nombre": "La Guajira",
+      "pct_abstencion": 82.55,
+      "censo": 131218,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "PUERTO COLOMBIA",
+      "dpto_nombre": "Guainía",
+      "pct_abstencion": 82.26,
+      "censo": 1274,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "MANAURE",
+      "dpto_nombre": "La Guajira",
+      "pct_abstencion": 78.95,
+      "censo": 63985,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "TARAIRA",
+      "dpto_nombre": "Vaupés",
+      "pct_abstencion": 78.35,
+      "censo": 1876,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "PUERTO SANTANDER",
+      "dpto_nombre": "Amazonas",
+      "pct_abstencion": 76.74,
+      "censo": 572,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "MORICHAL (MORICHAL NUEVO)",
+      "dpto_nombre": "Guainía",
+      "pct_abstencion": 76.47,
+      "censo": 238,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "PROVIDENCIA",
+      "dpto_nombre": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+      "pct_abstencion": 74.8,
+      "censo": 4847,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "TARAZA",
+      "dpto_nombre": "Antioquia",
+      "pct_abstencion": 73.15,
+      "censo": 25378,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    }
+  ],
+  "mas_renidos": [
+    {
+      "nombre": "SAN FELIPE",
+      "dpto_nombre": "Guainía",
+      "margen_pct_validos": 0.0,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "PUEBLO NUEVO",
+      "dpto_nombre": "Córdoba",
+      "margen_pct_validos": 0.13,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA",
+      "segundo_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "RIOFRIO",
+      "dpto_nombre": "Valle del Cauca",
+      "margen_pct_validos": 0.34,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA",
+      "segundo_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "SAN ANDRES",
+      "dpto_nombre": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+      "margen_pct_validos": 0.35,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA",
+      "segundo_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "SAN ZENON",
+      "dpto_nombre": "Magdalena",
+      "margen_pct_validos": 0.4,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA",
+      "segundo_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "FUNDACION",
+      "dpto_nombre": "Magdalena",
+      "margen_pct_validos": 0.46,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "EL PAUJIL",
+      "dpto_nombre": "Caquetá",
+      "margen_pct_validos": 0.68,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA",
+      "segundo_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "CALIMA (DARIEN)",
+      "dpto_nombre": "Valle del Cauca",
+      "margen_pct_validos": 0.7,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "SAN JACINTO",
+      "dpto_nombre": "Bolívar",
+      "margen_pct_validos": 0.96,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "EL CASTILLO",
+      "dpto_nombre": "Meta",
+      "margen_pct_validos": 0.97,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "LURUACO",
+      "dpto_nombre": "Atlántico",
+      "margen_pct_validos": 1.01,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "MANAURE BALCON DEL CESAR (MANA",
+      "dpto_nombre": "Cesar",
+      "margen_pct_validos": 1.02,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    }
+  ],
+  "sorpresas": [
+    {
+      "nombre": "SOACHA",
+      "dpto_nombre": "Cundinamarca",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 54.73,
+      "censo": 362686
+    },
+    {
+      "nombre": "BARRANCABERMEJA",
+      "dpto_nombre": "Santander",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 58.21,
+      "censo": 188674
+    },
+    {
+      "nombre": "TUNJA",
+      "dpto_nombre": "Boyacá",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 43.12,
+      "censo": 142355
+    },
+    {
+      "nombre": "ZIPAQUIRA",
+      "dpto_nombre": "Cundinamarca",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 46.57,
+      "censo": 113388
+    },
+    {
+      "nombre": "FACATATIVA",
+      "dpto_nombre": "Cundinamarca",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 47.75,
+      "censo": 104308
+    },
+    {
+      "nombre": "APARTADO",
+      "dpto_nombre": "Antioquia",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 59.03,
+      "censo": 109813
+    },
+    {
+      "nombre": "MADRID",
+      "dpto_nombre": "Cundinamarca",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 46.66,
+      "censo": 93544
+    },
+    {
+      "nombre": "MOSQUERA",
+      "dpto_nombre": "Cundinamarca",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 42.24,
+      "censo": 99110
+    },
+    {
+      "nombre": "CARTAGO",
+      "dpto_nombre": "Valle del Cauca",
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA",
+      "pct_ganador_validos": 46.04,
+      "censo": 122213
+    },
+    {
+      "nombre": "AGUACHICA",
+      "dpto_nombre": "Cesar",
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA",
+      "pct_ganador_validos": 59.63,
+      "censo": 77716
+    },
+    {
+      "nombre": "TURBO",
+      "dpto_nombre": "Antioquia",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 60.14,
+      "censo": 99961
+    },
+    {
+      "nombre": "FUNZA",
+      "dpto_nombre": "Cundinamarca",
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "pct_ganador_validos": 43.34,
+      "censo": 81479
+    }
+  ],
+  "mas_polarizados": [
+    {
+      "nombre": "PALESTINA",
+      "dpto_nombre": "Caldas",
+      "polarizacion": 0.63,
+      "share_izq": 0.28,
+      "share_der": 0.51,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "BUENOS AIRES",
+      "dpto_nombre": "Cauca",
+      "polarizacion": 0.62,
+      "share_izq": 0.52,
+      "share_der": 0.32,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "CARTAGENA DEL CHAIRA",
+      "dpto_nombre": "Caquetá",
+      "polarizacion": 0.61,
+      "share_izq": 0.5,
+      "share_der": 0.37,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "SUESCA",
+      "dpto_nombre": "Cundinamarca",
+      "polarizacion": 0.61,
+      "share_izq": 0.45,
+      "share_der": 0.42,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "TUNJA",
+      "dpto_nombre": "Boyacá",
+      "polarizacion": 0.61,
+      "share_izq": 0.43,
+      "share_der": 0.45,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "SOPO",
+      "dpto_nombre": "Cundinamarca",
+      "polarizacion": 0.61,
+      "share_izq": 0.43,
+      "share_der": 0.44,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "ZIPAQUIRA",
+      "dpto_nombre": "Cundinamarca",
+      "polarizacion": 0.6,
+      "share_izq": 0.46,
+      "share_der": 0.42,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "FUNZA",
+      "dpto_nombre": "Cundinamarca",
+      "polarizacion": 0.6,
+      "share_izq": 0.43,
+      "share_der": 0.46,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "FACATATIVA",
+      "dpto_nombre": "Cundinamarca",
+      "polarizacion": 0.6,
+      "share_izq": 0.47,
+      "share_der": 0.42,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "MADRID",
+      "dpto_nombre": "Cundinamarca",
+      "polarizacion": 0.6,
+      "share_izq": 0.46,
+      "share_der": 0.43,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "MOSQUERA",
+      "dpto_nombre": "Cundinamarca",
+      "polarizacion": 0.6,
+      "share_izq": 0.42,
+      "share_der": 0.47,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO"
+    },
+    {
+      "nombre": "VILLAMARIA",
+      "dpto_nombre": "Caldas",
+      "polarizacion": 0.6,
+      "share_izq": 0.34,
+      "share_der": 0.53,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    }
+  ],
+  "mas_dominados": [
+    {
+      "nombre": "LA VICTORIA",
+      "dpto_nombre": "Amazonas",
+      "top2_share": 1.0,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "CLAUDIA LÓPEZ"
+    },
+    {
+      "nombre": "EL LITORAL DEL SAN JUAN",
+      "dpto_nombre": "Chocó",
+      "top2_share": 0.99,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "MIRITI PARANA",
+      "dpto_nombre": "Amazonas",
+      "top2_share": 0.99,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "JAMBALO",
+      "dpto_nombre": "Cauca",
+      "top2_share": 0.99,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "ZAMBRANO",
+      "dpto_nombre": "Bolívar",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "TIMBIQUI",
+      "dpto_nombre": "Cauca",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "ALTO BAUDO (PIE DE PATO)",
+      "dpto_nombre": "Chocó",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "MOSQUERA",
+      "dpto_nombre": "Nariño",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "SOPLAVIENTO",
+      "dpto_nombre": "Bolívar",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "ROBERTO PAYAN (SAN JOSE)",
+      "dpto_nombre": "Nariño",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "URUMITA",
+      "dpto_nombre": "La Guajira",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "LA CHORRERA",
+      "dpto_nombre": "Amazonas",
+      "top2_share": 0.98,
+      "ganador_nombre": "IVÁN CEPEDA CASTRO",
+      "segundo_nombre": "ABELARDO DE LA ESPRIELLA"
+    }
+  ],
+  "mas_fragmentados": [
+    {
+      "nombre": "BELALCAZAR",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.57,
+      "nec": 3.71,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "LA MERCED",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.57,
+      "nec": 3.36,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "SALAMINA",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.56,
+      "nec": 3.33,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "PALESTINA",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.56,
+      "nec": 3.42,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "SAN JOSE",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.55,
+      "nec": 3.49,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "FILADELFIA",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.55,
+      "nec": 3.05,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "NEIRA",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.55,
+      "nec": 2.99,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "ARANZAZU",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.55,
+      "nec": 2.98,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "PACORA",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.54,
+      "nec": 2.93,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "ITUANGO",
+      "dpto_nombre": "Antioquia",
+      "entropia": 0.54,
+      "nec": 3.03,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "MARMATO",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.54,
+      "nec": 3.09,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    },
+    {
+      "nombre": "VILLAMARIA",
+      "dpto_nombre": "Caldas",
+      "entropia": 0.54,
+      "nec": 3.14,
+      "ganador_nombre": "ABELARDO DE LA ESPRIELLA"
+    }
+  ],
+  "meta": {
+    "municipios": 1121,
+    "n_sorpresas": 159,
+    "clasificacion_ideologica": "BLOQUE_V1 — asignación editorial del equipo; la fuente no expone partido ni ideología. Auditar con share_izq/der."
+  }
+}
