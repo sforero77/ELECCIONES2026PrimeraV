@@ -50,7 +50,7 @@ export const MAPAS: MapaDef[] = [
     titulo: "Abstención",
     subtitulo: "Abstención sobre el padrón (mapa A). Denominador correcto = censo.",
     comoLeer: "% del censo electoral que no votó. Coropleta secuencial: a más oscuro, más abstención.",
-    insight: "La abstención no es uniforme ni aleatoria: se concentra en regiones enteras, no en municipios sueltos.",
+    insight: "La abstención nacional fue del 41,5% (sobre el censo). Pero no es uniforme ni aleatoria: se concentra en regiones enteras, no en municipios sueltos.",
     renderer: rendererAbstencion,
   },
   {

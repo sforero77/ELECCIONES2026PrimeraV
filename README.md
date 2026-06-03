@@ -61,7 +61,9 @@ sirve sin token; o `arcgis/dark-gray` con `VITE_ARCGIS_API_KEY`). Ver `web/READM
 - Páginas: `cartograma.html`, `smallmultiples.html` (% por candidato), `rankings.html`.
 
 ## Hallazgos clave (validados)
-- **Abstención > ganador en 824/1121 municipios (73.5%)** — el “tercer competidor”.
+- **Abstención nacional (censal) = 41,5%** (23.383.279 votantes / 39.994.738 censo, sumando los 1.121
+  municipios). ⚠️ NO confundir con el 73,5% siguiente: ese es % de municipios, no la tasa de abstención.
+- **En el 73,5% de los municipios (824/1.121) la abstención superó al ganador** — el “tercer competidor”.
 - Nacional (válidos): De la Espriella 43.5%, Cepeda 41.2%. Por **bloques** sobre el universo de
   votos: izquierda 40.9% · centro 5.3% · derecha 50.8% · blanco 1.7% · nulo 1.2%.
 - **Polarización ↔ competitividad = 0.89**: los municipios más polarizados son los más reñidos
