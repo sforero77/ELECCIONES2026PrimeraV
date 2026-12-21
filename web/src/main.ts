@@ -248,15 +248,6 @@ async function montarCapa(view: any) {
   }
 }
 
-if (mapEl.view) {
-  void montarCapa(mapEl.view);
-} else {
-  mapEl.addEventListener(
-    "arcgisViewReadyChange",
-    (ev: Event) => {
-      const view = (ev as CustomEvent).detail?.view;
-      if (view) void montarCapa(view);
-    },
-    { once: true },
-  );
-}
+// En el SDK 5.x el evento arcgisViewReadyChange llega con detail null, y mapEl.view existe
+// antes de estar lista: se espera con viewOnReady() y se lee la vista del elemento.
+void (mapEl as any).viewOnReady().then(() => montarCapa(mapEl.view));

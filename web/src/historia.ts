@@ -63,14 +63,8 @@ const VISTAS: Record<string, { center: [number, number]; zoom: number }> = {
 };
 
 function whenView(): Promise<any> {
-  return new Promise((res) => {
-    if (mapEl.view) return res(mapEl.view);
-    mapEl.addEventListener(
-      "arcgisViewReadyChange",
-      (e: Event) => { const v = (e as CustomEvent).detail?.view; if (v) res(v); },
-      { once: true },
-    );
-  });
+  // detail llega null en el SDK 5.x y mapEl.view existe antes de estar lista.
+  return (mapEl as any).viewOnReady().then(() => mapEl.view);
 }
 
 async function init() {

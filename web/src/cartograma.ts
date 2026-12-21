@@ -147,9 +147,5 @@ async function configurarBuscador(layer: any) {
   }
 }
 
-if (mapEl.view) void montar(mapEl.view);
-else mapEl.addEventListener(
-  "arcgisViewReadyChange",
-  (e: Event) => { const v = (e as CustomEvent).detail?.view; if (v) void montar(v); },
-  { once: true },
-);
+// detail llega null en el SDK 5.x: se espera la vista lista desde el elemento.
+void (mapEl as any).viewOnReady().then(() => montar(mapEl.view));
