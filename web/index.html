@@ -152,14 +152,16 @@
     .info-insight { font-size: 13.5px; color: var(--ink); line-height: 1.5; margin: 0; font-weight: 500; }
 
     /* ---------- loading ---------- */
+    /* Una píldora arriba, no un telón: mientras baja la capa (20-30 s en una red lenta)
+       el resumen y los paneles ya se pueden leer. */
     #loading {
-      position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 16px;
-      align-items: center; justify-content: center; background: var(--bg);
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; flex-direction: row; gap: 10px;
+      align-items: center; justify-content: center; background: var(--bg); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
       color: var(--ink-dim); font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em;
       text-transform: uppercase; transition: opacity .5s ease;
     }
     #loading.oculto { opacity: 0; pointer-events: none; }
-    #loading .sp { width: 26px; height: 26px; border: 2px solid rgba(243,239,231,.14); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+    #loading .sp { width: 14px; height: 14px; border: 2px solid rgba(243,239,231,.14); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -283,7 +285,7 @@
     <button id="ley-toggle">Leyenda <span class="chev">▾</span></button>
     <arcgis-legend reference-element="#map"></arcgis-legend>
   </div>
-  <div id="loading"><div class="sp"></div><span>Cargando análisis…</span></div>
+  <div id="loading"><div class="sp"></div><span>Cargando el mapa…</span></div>
 
   <script type="module" src="/src/main.ts"></script>
 </body>
